@@ -448,6 +448,14 @@ _DEFAULT_4BIT_WQ_CONFIGS = {
         "dataset": "contextual",
         "scale_estimation": True,
     },
+    "google/gemma-4-31b-it": {
+        "bits": 4,
+        "sym": False,
+        "group_size": 64,
+        "quant_method": OVQuantizationMethod.AWQ,
+        "group_size_fallback": "adjust",
+        "dq_group_size": 64,
+    },
     "google/gemma-4-26B-A4B-it": {
         "bits": 4,
         "sym": False,
