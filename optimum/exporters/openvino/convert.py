@@ -113,9 +113,12 @@ def _set_runtime_options(
         _, sub_export_config = models_and_export_configs[model_name]
         if not hasattr(sub_export_config, "runtime_options"):
             sub_export_config.runtime_options = {}
+        orig_model_type = getattr(getattr(sub_export_config, "_orig_config", None), "model_type", None)
+        is_gemma4_unified_vision = orig_model_type == "gemma4_unified" and model_name == "vision_embeddings_model"
         if (
             "text-generation" in task
             or ("image-text-to-text" in task and model_name == "language_model")
+            or is_gemma4_unified_vision
             or getattr(sub_export_config, "stateful", False)
         ):
             sub_export_config.runtime_options["ACTIVATIONS_SCALE_FACTOR"] = "8.0"

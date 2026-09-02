@@ -453,6 +453,7 @@ _DEFAULT_4BIT_WQ_CONFIGS = {
         "sym": False,
         "group_size": 64,
         "quant_method": OVQuantizationMethod.AWQ,
+        "dq_group_size": 64,
     },
     "google/gemma-4-26B-A4B-it": {
         "bits": 4,
